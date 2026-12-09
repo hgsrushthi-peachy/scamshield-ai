@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamShield AI — Instant Message & Link Scam Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" aria-label="ScamShield AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </span>
+        <span class="brand-text">ScamShield <span class="brand-ai">AI</span></span>
+      </a>
+      <span class="pill-badge">100% Private • Instant Check</span>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <div class="hero-tag">Smart Fraud &amp; Phishing Detector</div>
+      <h1>Spot Scams Before You Click or Pay</h1>
+      <p class="hero-subtitle">
+        Paste any suspicious SMS, WhatsApp message, email, or link below. Get an instant risk score and 3 simple reasons why it’s safe or a scam.
+      </p>
+    </section>
+
+    <section class="checker-card" aria-labelledby="checker-heading">
+      <h2 id="checker-heading" class="sr-only">Message and Link Checker</h2>
+
+      <div class="textarea-header">
+        <label for="messageInput" class="input-label">
+          Paste message, SMS, WhatsApp text, or link
+        </label>
+        <div class="input-actions">
+          <button type="button" id="pasteBtn" class="ghost-btn" title="Paste from clipboard">
+            Paste
+          </button>
+          <button type="button" id="clearBtn" class="ghost-btn" title="Clear text">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="messageInput"
+        class="message-box"
+        rows="6"
+        placeholder="Example: Congratulations! You won ₹25,00,000 in KBC Lucky Draw. Click http://bit.ly/claim-prize now and pay ₹1,500 processing fee..."
+        aria-describedby="inputError"
+      ></textarea>
+
+      <div class="checker-footer">
+        <p id="inputError" class="input-error" role="alert" hidden>
+          Please paste a message or link first so ScamShield AI can check it.
+        </p>
+        <button type="button" id="checkBtn" class="primary-btn">
+          <span class="btn-icon" aria-hidden="true">🔍</span>
+          <span>Check if Scam</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="resultSection" class="result-card" aria-live="polite" hidden>
+      <div class="result-top">
+        <div class="verdict-wrap">
+          <span id="verdictBadge" class="verdict-badge">SAFE</span>
+          <p id="verdictSubtitle" class="verdict-subtitle"></p>
+        </div>
+
+        <div class="score-box">
+          <div class="score-label">Scam Risk Score</div>
+          <div class="score-value">
+            <span id="scoreNumber">0</span><span class="score-max">/100</span>
+          </div>
+          <div class="score-bar-track" aria-hidden="true">
+            <div id="scoreBarFill" class="score-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reasons-block">
+        <h3 class="reasons-heading">3 Simple Reasons</h3>
+        <ul id="reasonsList" class="reasons-list"></ul>
+      </div>
+
+      <div id="safetyTip" class="safety-tip"></div>
+    </section>
+
+    <section class="examples-section" aria-labelledby="examples-heading">
+      <div class="section-head">
+        <h2 id="examples-heading">Try Example Scam Messages</h2>
+        <p>Tap any example below to test ScamShield AI right away</p>
+      </div>
+
+      <div class="examples-grid">
+        <button type="button" class="example-card example-upi" data-example="upi">
+          <div class="example-top">
+            <span class="example-chip">💳 UPI Fraud</span>
+            <span class="example-try">Test →</span>
+          </div>
+          <p class="example-preview">
+            “You received ₹4,999 PhonePe Cashback! Accept the collect request and enter your UPI PIN within 10 mins to claim...”
+          </p>
+        </button>
+
+        <button type="button" class="example-card example-job" data-example="job">
+          <div class="example-top">
+            <span class="example-chip">💼 Job Fraud</span>
+            <span class="example-try">Test →</span>
+          </div>
+          <p class="example-preview">
+            “Work from home part-time job! Earn ₹3,500–₹8,000 daily by liking YouTube videos. Join Telegram HR &amp; pay ₹999 registration fee...”
+          </p>
+        </button>
+
+        <button type="button" class="example-card example-lottery" data-example="lottery">
+          <div class="example-top">
+            <span class="example-chip">🎰 Lottery Fraud</span>
+            <span class="example-try">Test →</span>
+          </div>
+          <p class="example-preview">
+            “CONGRATULATIONS! Your mobile number won ₹25,00,000 in Mega Lucky Draw. Click http://bit.ly/win-25lakh-now before tonight!”
+          </p>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>ScamShield AI runs locally in your browser. Never share OTPs, UPI PINs, or passwords with anyone.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
